@@ -17,7 +17,9 @@ dwell_s = 60
 [[apps]]
 name = "pihole-tui"
 
-# Later changes add more screens, e.g.:
-# [[apps]]
-# name = "cta-tui"
-# dwell_s = 90
+# CTA and Metra arrivals. One slot for both screens: the app alternates between
+# them (switch_s in transit-tui.toml). Set your keys in /etc/pihome/transit-tui.toml
+# first; until then this slot shows the app restarting.
+[[apps]]
+name = "transit-tui"
+dwell_s = 90

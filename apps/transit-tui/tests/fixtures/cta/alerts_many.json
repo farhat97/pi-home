@@ -1,0 +1,5 @@
+{"CTAAlerts":{"TimeStamp":"2026-12-03T08:15:00","ErrorCode":"0","ErrorMessage":null,"Alert":[
+{"AlertId":"1","Headline":"Red Line: minor delays near Jackson","ShortDescription":"x","SeverityScore":"20","Impact":"Minor Delays","ImpactedService":{"Service":[{"ServiceType":"R","ServiceName":"Red Line","ServiceId":"Red"}]}},
+{"AlertId":"2","Headline":"Brown Line trains skipping Diversey due to a track problem","ShortDescription":"y","SeverityScore":"60","Impact":"Significant Delays","ImpactedService":{"Service":[{"ServiceType":"R","ServiceName":"Brown Line","ServiceId":"Brn"},{"ServiceType":"R","ServiceName":"Purple Line","ServiceId":"P"}]}},
+{"AlertId":"3","Headline":"Elevator at Belmont out of service","ShortDescription":"z","SeverityScore":"5","Impact":"Elevator Status","ImpactedService":{"Service":{"ServiceType":"T","ServiceName":"Belmont","ServiceId":"41320"}}}
+]}}

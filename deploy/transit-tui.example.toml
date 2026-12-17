@@ -1,0 +1,44 @@
+# transit-tui configuration.
+# Installed to /etc/pihome/transit-tui.toml with mode 0600 by deploy/install.sh,
+# because it holds API keys. The app logs a warning if other users can read it.
+#
+# Each section enables one screen. With both, the screens alternate every
+# `switch_s` seconds inside this app's single slot in the rotation. Remove a
+# section you don't use; the app refuses to start with neither.
+
+# Seconds each screen stays up when both are configured.
+switch_s = 20
+
+# Where the Metra schedule download is cached (must be writable by the service user).
+cache_dir = "/var/cache/pihome"
+
+# Rotator contract directory (state.json); the app's log goes here too.
+state_dir = "/run/pihome"
+
+[cta]
+# CTA Train Tracker API key (free): https://www.transitchicago.com/developers/traintrackerapply/
+key = ""
+# Station id (the API's `mapid`), e.g. 41320 = Belmont (Red/Brown/Purple).
+station = "41320"
+# Arrivals shown per line and direction.
+per_direction = 2
+# Seconds between arrival polls (minimum 15) and alert polls.
+refresh_s = 30
+alerts_refresh_s = 300
+
+[metra]
+# Metra GTFS-realtime API token. Request one on https://metra.com/developers
+# (it requires agreeing to Metra's license agreement).
+token = ""
+# GTFS stop id of your station, e.g. RAVENSWOOD. Find it in stops.txt of
+# Metra's static GTFS feed.
+stop_id = "RAVENSWOOD"
+# Departures shown per direction.
+per_direction = 3
+# Seconds between trip update polls (minimum 15) and alert polls.
+refresh_s = 30
+alerts_refresh_s = 300
+# Advanced. These defaults come from Metra's legacy API page and have not been
+# confirmed against the live service; override them if Metra has moved.
+# api_url = "https://gtfsapi.metrarail.com"
+# gtfs_url = "https://schedules.metrarail.com/gtfs/schedule.zip"

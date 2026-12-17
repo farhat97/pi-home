@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/pihome-ui", "crates/pihome-rotator", "apps/pihole-tui"]
+members = ["crates/pihome-ui", "crates/pihome-rotator", "apps/pihole-tui", "apps/transit-tui"]
 
 [workspace.package]
 edition = "2024"

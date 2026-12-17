@@ -4,3 +4,4 @@
 # Each command runs in its own tmux window and is restarted if it exits.
 
 pihole-tui /usr/local/bin/pihole-tui --config /etc/pihome/pihole-tui.toml
+transit-tui /usr/local/bin/transit-tui --config /etc/pihome/transit-tui.toml
