@@ -153,22 +153,63 @@ To try it with no keys or Pi, see the app's [README](apps/transit-tui/README.md)
 After editing `apps` or `tmux.conf`: `sudo systemctl restart pihome-session`.
 After editing `rotator.toml`: `sudo systemctl restart pihome-rotator`.
 
-## Watching it over SSH
+## Running pihome via SSH
+
+Everything here runs on the Pi, so connect from your laptop first. If your
+terminal sets an unusual `TERM` (kitty sends `xterm-kitty`), tmux and the apps
+fail with "missing or unsuitable terminal". Either install the terminfo on the
+Pi (`sudo apt install kitty-terminfo`) or connect with a common one:
+
+```sh
+TERM=xterm-256color ssh -t pi@pi.local
+```
+
+A terminal smaller than 60x20 shows "terminal too small" in the apps (and, when
+attached to the display session, shrinks the physical layout until you detach),
+so make the window at least that big.
+
+### The whole display
 
 The display is a tmux session owned by the `pihome` user. Attach read-only to
 see exactly what the screen shows, while rotation carries on:
 
 ```sh
-ssh pi@pi.local
-sudo -u pihome tmux attach -r -t pihome
+TERM=xterm-256color ssh -t pi@pi.local 'sudo -u pihome tmux attach -r -t =pihome'
 ```
 
-Detach with `Ctrl-b d`. Windows are sized to the smallest attached client,
-so a bigger SSH terminal won't change the physical layout. A terminal smaller
-than 60x20 *will* shrink it, and the apps show "terminal too small" until you
-detach.
+Detach with `Ctrl-b d`. Read-only mode (`-r`) stops keystrokes from reaching
+the apps. Windows are sized to the smallest attached client, so a bigger SSH
+terminal won't change the physical layout. You see whichever app the rotator
+has selected, so wait for the one you want (each stays up for its `dwell_s`,
+and the transit app alternates CTA and Metra every `switch_s`).
 
-Useful checks:
+### One app on its own
+
+To look at a single app regardless of the rotation, run it in your SSH
+terminal as the service user. Use a scratch state directory: by default both
+apps write their rotator signal files and logs to `/run/pihome`, and a second
+instance there would overwrite the live app's files. This copies the config
+(keys included) with the state directory changed, and keeps the copy private:
+
+Pick the app, then run the block (it works for both):
+
+```sh
+app=transit-tui      # or: app=pihole-tui
+sudo -u pihome sh -c "
+  umask 077; mkdir -p /tmp/pihome-test
+  sed 's|^state_dir *=.*|state_dir = \"/tmp/pihome-test\"|' /etc/pihome/$app.toml > /tmp/pihome-test/$app.toml
+  TERM=\${TERM:-xterm-256color} /usr/local/bin/$app --config /tmp/pihome-test/$app.toml"
+```
+
+Quit with `Ctrl-C`, then delete the copy: `sudo rm -rf /tmp/pihome-test`. The
+run's log is `/tmp/pihome-test/$app.log`.
+
+After editing a config, the display's own copy of the app picks it up when it
+restarts: `sudo pkill transit-tui` (or `pihole-tui`) is enough, because the
+session relaunches it. Use `sudo systemctl restart pihome-session` after
+changing `apps` or `tmux.conf`.
+
+### Checks
 
 ```sh
 cat /run/pihome/state.json                 # what the rotator is doing
