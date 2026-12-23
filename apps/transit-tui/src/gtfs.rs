@@ -236,7 +236,11 @@ fn for_each_row<R: Read + Seek>(
         Err(zip::result::ZipError::FileNotFound) if !required => return Ok(()),
         Err(e) => return Err(MetraError::Schedule(format!("{name}: {e}"))),
     };
-    let mut rdr = csv::ReaderBuilder::new().flexible(true).from_reader(file);
+    // Metra pads every value with a space after the comma.
+    let mut rdr = csv::ReaderBuilder::new()
+        .flexible(true)
+        .trim(csv::Trim::All)
+        .from_reader(file);
     let header = Header(
         rdr.headers()
             .map_err(|e| MetraError::Schedule(format!("{name}: {e}")))?
@@ -412,7 +416,8 @@ pub mod synth {
         for (name, body) in files {
             w.start_file(*name, zip::write::SimpleFileOptions::default())
                 .unwrap();
-            w.write_all(body.as_bytes()).unwrap();
+            // Padded after each comma, like Metra's real files.
+            w.write_all(body.replace(',', ", ").as_bytes()).unwrap();
         }
         w.finish().unwrap().into_inner()
     }
