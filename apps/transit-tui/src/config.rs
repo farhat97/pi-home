@@ -101,7 +101,7 @@ fn default_cta_alerts_url() -> String {
     "https://lapi.transitchicago.com/api/1.0/alerts.aspx".into()
 }
 fn default_metra_api_url() -> String {
-    "https://gtfsapi.metrarail.com".into()
+    "https://gtfspublic.metrarr.com".into()
 }
 fn default_metra_gtfs_url() -> String {
     "https://schedules.metrarail.com/gtfs/schedule.zip".into()

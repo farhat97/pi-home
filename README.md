@@ -77,7 +77,7 @@ Tests run anywhere: `cargo test --workspace`. The tmux integration test needs
 Copy the deploy directory and the three binaries to the Pi, side by side:
 
 ```sh
-rel=target/aarch64-unknown-linux-gnu/release   # or target/armv7-unknown-linux-gnueabihf/release
+rel=target/armv7-unknown-linux-gnueabihf/release # or target/aarch64-unknown-linux-gnu/release
 ssh pi@pi.local mkdir -p pihome
 scp -r deploy/* $rel/pihome-rotator $rel/pihole-tui $rel/transit-tui pi@pi.local:pihome/
 ```

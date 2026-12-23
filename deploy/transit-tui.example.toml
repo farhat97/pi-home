@@ -38,7 +38,7 @@ per_direction = 3
 # Seconds between trip update polls (minimum 15) and alert polls.
 refresh_s = 30
 alerts_refresh_s = 300
-# Advanced. These defaults come from Metra's legacy API page and have not been
-# confirmed against the live service; override them if Metra has moved.
-# api_url = "https://gtfsapi.metrarail.com"
+# Advanced. The trip updates endpoint is confirmed against the live API; the
+# alerts path is assumed. Override these if Metra has moved them.
+# api_url = "https://gtfspublic.metrarr.com"
 # gtfs_url = "https://schedules.metrarail.com/gtfs/schedule.zip"

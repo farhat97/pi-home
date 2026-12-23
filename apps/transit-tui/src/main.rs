@@ -175,11 +175,11 @@ async fn run_pollers(cfg: Config, tx: mpsc::Sender<Msg>, stop: Arc<Notify>) {
         {
             let (client, tx) = (client.clone(), tx.clone());
             tasks.push(tokio::spawn(async move {
+                let last = std::sync::Mutex::new(None);
                 poll_loop(every, || async {
-                    tx.send(Msg::Metra(MetraUpdate::Updates(
-                        client.trip_updates().await,
-                    )))
-                    .is_ok()
+                    let r = client.trip_updates().await;
+                    log_failure("metra trip updates", &last, &r);
+                    tx.send(Msg::Metra(MetraUpdate::Updates(r))).is_ok()
                 })
                 .await
             }));
@@ -187,9 +187,11 @@ async fn run_pollers(cfg: Config, tx: mpsc::Sender<Msg>, stop: Arc<Notify>) {
         {
             let tx = tx.clone();
             tasks.push(tokio::spawn(async move {
+                let last = std::sync::Mutex::new(None);
                 poll_loop(alerts_every, || async {
-                    tx.send(Msg::Metra(MetraUpdate::Alerts(client.alerts().await)))
-                        .is_ok()
+                    let r = client.alerts().await;
+                    log_failure("metra alerts", &last, &r);
+                    tx.send(Msg::Metra(MetraUpdate::Alerts(r))).is_ok()
                 })
                 .await
             }));
@@ -222,6 +224,30 @@ async fn run_pollers(cfg: Config, tx: mpsc::Sender<Msg>, stop: Arc<Notify>) {
     stop.notified().await;
     for t in tasks {
         t.abort();
+    }
+}
+
+/// Logs a failed poll once per distinct error (not every 30 s). The error
+/// text never contains the URL or the key (see `http::describe`).
+fn log_failure<T>(
+    what: &str,
+    last: &std::sync::Mutex<Option<String>>,
+    r: &Result<T, metra_api::MetraError>,
+) {
+    let mut last = last.lock().unwrap_or_else(|e| e.into_inner());
+    match r {
+        Ok(_) => {
+            if last.take().is_some() {
+                tracing::info!("{what}: recovered");
+            }
+        }
+        Err(e) => {
+            let msg = e.to_string();
+            if last.as_deref() != Some(msg.as_str()) {
+                tracing::warn!("{what}: {msg}");
+                *last = Some(msg);
+            }
+        }
     }
 }
 

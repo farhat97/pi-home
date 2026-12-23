@@ -1,8 +1,11 @@
 //! Metra GTFS-realtime client: trip updates and alerts.
 //!
-//! UNCONFIRMED: host, paths and the `api_token` query parameter come from
-//! Metra's legacy API page and Transitland's listing (design.md D4). Task 3.1
-//! verifies them with a real token; until then everything here is covered by
+//! Host `gtfspublic.metrarr.com`. Confirmed against the live API with a real
+//! key: the trip updates path answers 200 to both `?api_token=` and an
+//! `Authorization: Bearer` header (an `X-API-Key` header gets 401). The legacy
+//! `gtfsapi.metrarail.com` host no longer resolves. NOT yet confirmed: the
+//! alerts path (assumed to mirror the trip updates path) and that both
+//! responses are GTFS-realtime protobuf. Everything else here is covered by
 //! synthetic feeds built with the same message types.
 
 use prost::Message;
@@ -10,8 +13,8 @@ use prost::Message;
 use crate::http;
 use crate::metra_proto::{self as pb, FeedMessage};
 
-pub const TRIP_UPDATES_PATH: &str = "/gtfs/raw/tripUpdates.dat";
-pub const ALERTS_PATH: &str = "/gtfs/raw/alerts.dat";
+pub const TRIP_UPDATES_PATH: &str = "/gtfs/public/tripupdates";
+pub const ALERTS_PATH: &str = "/gtfs/public/alerts";
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq, Eq)]
 pub enum MetraError {
