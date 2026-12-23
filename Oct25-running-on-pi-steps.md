@@ -118,3 +118,19 @@
   uninstall.
 
 ✻ Crunched for 22s · done 1:29 PM
+
+  Adding the CTA / Metra screens
+
+  Build as above (the --workspace build includes transit-tui) and copy it with
+  the rest:
+
+  scp -r deploy/* $rel/pihome-rotator $rel/pihole-tui $rel/transit-tui $PI:pihome/
+
+  Then on the Pi: cd ~/pihome && sudo ./install.sh. It keeps your edited
+  configs, appends transit-tui to /etc/pihome/apps and prints an [[apps]]
+  snippet to add to /etc/pihome/rotator.toml. Put your keys in
+  /etc/pihome/transit-tui.toml (CTA key + station mapid, Metra token + GTFS
+  stop id), then:
+
+  sudo systemctl restart pihome-session pihome-rotator
+  cat /run/pihome/transit-tui.log

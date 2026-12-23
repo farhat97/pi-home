@@ -1,0 +1,24 @@
+---
+source: apps/transit-tui/tests/view_snapshots.rs
+expression: s
+---
+┌ transit: metra 2/2 ───────────────────────── [* o o] 42s ┐
+│ RAVENSWOOD                                               │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                     waiting for Metra                    │
+│      waiting for Metra schedule: connection refused      │
+│                    retrying every 30s                    │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+├ alerts ──────────────────────────────────────────────────┤
+│ loading alerts...                                        │
+│                                                          │
+└──────────────────────────────────────────────────────────┘

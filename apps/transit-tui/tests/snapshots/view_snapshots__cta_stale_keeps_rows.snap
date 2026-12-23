@@ -1,0 +1,24 @@
+---
+source: apps/transit-tui/tests/view_snapshots.rs
+expression: s
+---
+┌ transit: cta 1/2 ─────────────────────────── [* o o] 42s ┐
+│ BELMONT RED BRN                                STALE 40s │
+│ RED > Howard                        Due ███████████████  │
+│ RED > Howard                      3 min ██████████░░░░░  │
+│ RED < 95th/Dan Ryan              3 min! █████████░░░░░░  │
+│ BRN > Kimball                     6 min ██████░░░░░░░░░  │
+│ BRN < Loop                       12 min                  │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+│                                                          │
+├ alerts ──────────────────────────────────────────────────┤
+│ no alerts                                                │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
